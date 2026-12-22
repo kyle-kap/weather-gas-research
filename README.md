@@ -8,6 +8,8 @@ How much of the negative relationship between cold weather and gas price changes
 
 ![Weather timing over the January 2024 holiday weekend and exact contributions to the regression slope](extension/results/reversals.png)
 
+[Jump to the forecast revision study](#what-the-forecasts-actually-said)
+
 ## Twelve crossings
 
 Across 4,503 consecutive quote intervals, 12 fell from at least 1.5 times the recent median to below that threshold. They account for **40.8% of the negative slope** when weather is dated one day before the ending quote. Move the weather measurement to one day before the starting quote and their share falls to **9.5%**. The same 12 intervals enter both calculations.
@@ -54,6 +56,16 @@ python extension/test_reversal.py
 
 The [initial exploration](src/explore.py) and [2021–25 replication](phase2/README.md) preserve the earlier specifications. The longer study uses a different reanalysis configuration and reference period. Its estimates should be compared within the same sample.
 
+## What the forecasts actually said
+
+The January 9 NOAA forecast already projected 158.5 heating degree days for January 13–16 across three airports. On January 12 the estimate for those same four days was 159.8. Most of the cold was visible in the forecast before the spot price spiked.
+
+![How the six-day forecast changed on January 12](revisions/results/forecast.png)
+
+[Forecast revisions and the futures curve](revisions/README.md) compares 1,970 pairs of dated forecasts. The calendar matters. In 250 of 1,168 comparisons where both measures moved by at least one degree day, the change in the rolling six-day total pointed in the opposite direction from the revision for the same dates.
+
+New forecasts reduced weather error by 12.8%. Evidence of a predictable price response was weaker. Across 449 matched intervals, none of 24 comparisons survived adjustment for multiple testing. A test using only earlier updates improved first-contract mean squared error by 0.28% overall, with losses in two of three evaluation periods.
+
 ## Next question
 
-When two successive forecasts disagree about heating demand for the **same delivery dates**, does the futures price move as the revision becomes available, or does it continue drifting afterward? Answering this requires archived forecast vintages and timestamped prices for a specific contract.
+How quickly does the same futures contract reprice after a forecast becomes publicly available? Identifying this requires actual release timestamps and intraday quotes.
