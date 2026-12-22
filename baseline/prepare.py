@@ -5,9 +5,9 @@ from datetime import datetime
 import pandas as pd
 import requests
 import numpy as np
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
-from explore import CITIES, START, END
+
+START, END = '2021-01-01', '2025-12-31'
+CITIES = {'Chicago': (41.88, -87.63), 'New York': (40.71, -74.01), 'Boston': (42.36, -71.06)}
 
 HERE = Path(__file__).resolve().parent
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP'

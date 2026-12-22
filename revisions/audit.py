@@ -27,7 +27,7 @@ def event(f):
         index=days,
     )
     e["fixed_total"] = e.sum(axis=1, min_count=4)
-    e["spot"] = read(ROOT.parent / "extension/inputs/gas.csv").DHHNGSP
+    e["spot"] = read(ROOT.parent / "reversals/inputs/gas.csv").DHHNGSP
     e["front"] = read(DATA / "futures.csv").F1
     return e
 
@@ -84,7 +84,7 @@ def run():
     available = market(
         updates(f),
         read(DATA / "futures.csv"),
-        read(ROOT.parent / "extension/inputs/gas.csv").DHHNGSP,
+        read(ROOT.parent / "reversals/inputs/gas.csv").DHHNGSP,
         early_only=True,
     )
     o = evaluate(available)

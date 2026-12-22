@@ -10,7 +10,7 @@ class RevisionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.f = read(DATA / "mex.csv")
         cls.p = read(DATA / "futures.csv")
-        cls.spot = read(ROOT.parent / "extension/inputs/gas.csv").DHHNGSP
+        cls.spot = read(ROOT.parent / "reversals/inputs/gas.csv").DHHNGSP
         cls.u = updates(cls.f)
 
     def test_pair(self):

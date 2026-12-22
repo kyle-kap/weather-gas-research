@@ -6,7 +6,7 @@
 
 ## What changed
 
-This extension to kyle-kap/weather-gas-research at 67742449e1183281f04e86f73152356160b51c78 leaves the original script and results intact. It reconstructs the original training period (February 1, 2021 through January 3, 2025, 984 rows) and evaluation period (January 6 through December 31, 2025, 246 rows). The first 19 quotes are outside the common sample because of the rolling warm-up. The original 80/20 split was already examined. Treat every comparison here as exploratory.
+The [original exploratory script and results](https://github.com/kyle-kap/weather-gas-research/tree/67742449e1183281f04e86f73152356160b51c78) remain in Git history. This study reconstructs the original training period (February 1, 2021 through January 3, 2025, 984 rows) and evaluation period (January 6 through December 31, 2025, 246 rows). The first 19 quotes are outside the common sample because of the rolling warm-up. The original 80/20 split was already examined. Treat every comparison here as exploratory.
 
 | Model on simple price changes | Training slope per HDD | HAC p | Training R² | Holdout correlation | MSE reduction vs training mean |
 |---|---:|---:|---:|---:|---:|
@@ -37,14 +37,14 @@ AR(1) uses the previous observed change with fixed training coefficients. Adding
 From the repository root with its Python dependencies installed, run the following offline.
 
 ```bash
-python phase2/test_study.py
-python phase2/study.py
-python phase2/validation.py
-python phase2/timing.py
-python phase2/figures.py
+python baseline/test_study.py
+python baseline/study.py
+python baseline/validation.py
+python baseline/timing.py
+python baseline/figures.py
 ```
 
-The frozen inputs were retrieved December 21, 2026 ET. The tests pin this vintage. To independently refresh in a separate copy, run python phase2/prepare.py from the original repository root with network access and an empty phase2/raw directory. It imports the original city definitions and caches responses. Review any changes before replacing the snapshot. Tested with pandas 2.2.3, numpy 2.3.5, scipy 1.17.0, statsmodels 0.15.0 and matplotlib 3.10.8.
+The frozen inputs were retrieved December 21, 2026 ET. The tests pin this vintage. To independently refresh in a separate copy, run python baseline/prepare.py from the original repository root with network access and an empty baseline/raw directory. It uses the original city definitions and caches responses. Review any changes before replacing the snapshot. Tested with pandas 2.2.3, numpy 2.3.5, scipy 1.17.0, statsmodels 0.15.0 and matplotlib 3.10.8.
 
 The results directory includes coefficients, scores, separate lags, top 20 absolute training changes with original Cook's distances, sensitivity estimates, predictions, annual validation and timing comparisons. Positive loss reductions favor the new model. The validation low and high columns refer to raw baseline minus model squared loss. Source data come from [FRED DHHNGSP](https://fred.stlouisfed.org/series/DHHNGSP), [EIA](https://www.eia.gov/dnav/ng/hist/rngwhhdD.htm) and [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api).
 

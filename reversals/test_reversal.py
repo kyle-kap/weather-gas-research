@@ -48,7 +48,7 @@ class ReversalTest(unittest.TestCase):
         pd.testing.assert_frame_equal(o.filter(like='pred_'),annual(z).filter(like='pred_'))
 
     def test_matching_vintage(self):
-        old = pd.read_csv('phase2/inputs/prices.csv',index_col=0,parse_dates=True).fred.dropna()
+        old = pd.read_csv('baseline/inputs/prices.csv',index_col=0,parse_dates=True).fred.dropna()
         pd.testing.assert_series_equal(self.p.loc['2021':],old,check_names=False)
 
 

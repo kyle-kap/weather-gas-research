@@ -1,5 +1,39 @@
 # Accounting for the negative weather coefficient
 
+![January 2024 and the decomposition of the weather slope](results/reversals.png)
+
+## Twelve crossings
+
+Across 4,503 consecutive quote intervals, 12 fell from at least 1.5 times the recent median to below that threshold. They account for **40.8% of the negative slope** when weather is dated one day before the ending quote. Move the weather measurement to one day before the starting quote and their share falls to **9.5%**. The same 12 intervals enter both calculations.
+
+The 15 upward crossings contribute +1.92 basis points per extra heating degree day under the first convention. They offset some of the negative slope. The remaining 4,462 intervals with both prices below the threshold still contribute −8.27 basis points. Reversals explain part of the puzzle.
+
+These are signed contributions to a fitted coefficient. The categories use both prices and can only be assigned after the move. The forecasting exercise below uses no crossing labels.
+
+## What information survives the timing check?
+
+| Weather date | Price controls | Log change in basis points per extra °C-day | 95% HAC interval | p |
+|---|---|---:|---:|---:|
+| Day before ending quote | None | −14.58 | [−26.01, −3.15] | .012 |
+| Day before starting quote | None | −5.28 | [−13.81, 3.25] | .225 |
+| Day before ending quote | Prior change and price premium | −5.92 | [−16.63, 4.78] | .278 |
+| Day before starting quote | Prior change and price premium | +1.64 | [−9.07, 12.34] | .765 |
+
+The estimated association weakens when the weather date moves earlier. This also changes the age of the weather observation. The comparison alone cannot distinguish a timing problem from a short-lived physical effect. Intervals are pointwise, with five HAC lags. The specifications were explored on this history.
+
+## Can weather improve a price forecast?
+
+Each January from 2013 to 2025, refit using previous years only. Keep coefficients fixed for a year and update predictors at each quote. Compare 3,279 log changes using weather from before the starting quote.
+
+| Price information already available | Years weather reduced MSE | Pooled MSE reduction | Pooled MAE reduction |
+|---|---:|---:|---:|
+| Last log change | 10 of 13 | +0.052% | −0.002% |
+| Last log change and premium over recent median | 5 of 13 | −0.032% | −0.030% |
+
+Adding the price premium changes the conclusion. Adding earlier weather to the second model slightly increases squared error even when any single evaluation year is omitted. Both effects are small. This is a retrospective comparison on spot quotes. The [forecast revision study](../revisions/README.md) examines futures quotes and archived weather forecasts separately.
+
+[Methods and sensitivity checks](#sample-construction) · [Event ledger](results/events.csv) · [Annual scores](results/annual.csv) · [Coefficient estimates](results/slopes.csv)
+
 ## Sample construction
 
 The frozen [Henry Hub series](https://fred.stlouisfed.org/series/DHHNGSP) contains 4,524 positive quotes from 2008 through 2025. Earlier observations are sparse, particularly before 2007. No quote gap in this sample exceeds five calendar days. We discard the first 21 quotes for predictor construction, leaving 4,503 intervals. An interval has equal weight regardless of duration. No missing price is carried forward. The 2021–25 quotes match the earlier EIA reconciliation.
@@ -36,4 +70,4 @@ The uncertainty file reports 20,000 paired calendar-year resamples of loss total
 
 ## Audit trail
 
-The six tests check both weather dates, predictor invariance to future data, exact coefficient reconstruction, crossing labels, within-year coefficient freezing and agreement with Phase 2 prices. Run the commands in the root README. All CSV outputs use decimal units unless labeled bp. The figure text describes the frozen snapshot and should be reviewed after refreshing inputs.
+The six tests check both weather dates, predictor invariance to future data, exact coefficient reconstruction, crossing labels, within-year coefficient freezing and agreement with baseline prices. Run the commands in the root README. All CSV outputs use decimal units unless labeled bp. The figure text describes the frozen snapshot and should be reviewed after refreshing inputs.

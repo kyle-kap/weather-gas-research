@@ -133,7 +133,7 @@ def run():
     f = read(DATA / "mex.csv")
     ref = read(DATA / "reference.csv")
     p = read(DATA / "futures.csv")
-    spot = read(ROOT.parent / "extension/inputs/gas.csv").DHHNGSP
+    spot = read(ROOT.parent / "reversals/inputs/gas.csv").DHHNGSP
     u = updates(f)
     z = market(u, p, spot)
     score = skill(u, ref)
