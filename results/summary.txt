@@ -1,0 +1,32 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 return   R-squared:                       0.002
+Model:                            OLS   Adj. R-squared:                  0.001
+Method:                 Least Squares   F-statistic:                     2.544
+Date:                Mon, 21 Dec 2026   Prob (F-statistic):              0.111
+Time:                        23:20:16   Log-Likelihood:                 554.35
+No. Observations:                 984   AIC:                            -1105.
+Df Residuals:                     982   BIC:                            -1095.
+Df Model:                           1                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0062      0.004      1.622      0.105      -0.001       0.014
+anomaly       -0.0016      0.001     -1.595      0.111      -0.004       0.000
+==============================================================================
+Omnibus:                     1862.573   Durbin-Watson:                   2.180
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):          3623532.686
+Skew:                          13.284   Prob(JB):                         0.00
+Kurtosis:                     299.096   Cond. No.                         3.54
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 5 lags and without small sample correction
+Holdout correlation: 0.0330
+                 anomaly    return
+winter                            
+False  anomaly  1.000000 -0.037620
+       return  -0.037620  1.000000
+True   anomaly  1.000000 -0.057502
+       return  -0.057502  1.000000
